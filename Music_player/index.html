@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Beats | Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Studio Collection</p>
+        <h1>Aurora Beats</h1>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Search by title, artist, or mood..." aria-label="Search tracks" />
+      </div>
+    </header>
+
+    <section class="category-panel">
+      <h2>Categories</h2>
+      <div id="categoryChips" class="chips"></div>
+    </section>
+
+    <section class="layout-grid">
+      <aside class="playlist-card">
+        <div class="section-head">
+          <h3>Playlist</h3>
+          <span id="trackCount" class="muted">0 songs</span>
+        </div>
+        <div class="playlist-tools">
+          <label for="fileUpload" class="upload-btn">+ Add Songs</label>
+          <input id="fileUpload" type="file" accept="audio/*" multiple />
+          <button id="favoritesFilterBtn" class="chip compact" type="button" aria-pressed="false">Favorites Only: Off</button>
+        </div>
+        <ul id="playlist" class="playlist"></ul>
+      </aside>
+
+      <section class="player-card">
+        <div class="now-playing">
+          <img id="coverArt" src="" alt="Album cover" />
+          <div>
+            <p class="muted">Now Playing</p>
+            <h3 id="trackTitle">Select a song</h3>
+            <p id="trackArtist" class="muted">Artist</p>
+          </div>
+        </div>
+
+        <div class="visualizer" aria-hidden="true">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+
+        <div class="progress-wrap">
+          <span id="currentTime">0:00</span>
+          <input id="progressBar" type="range" min="0" max="100" value="0" aria-label="Track progress" />
+          <span id="duration">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button id="prevBtn" class="control-btn" aria-label="Previous">◀◀</button>
+          <button id="playPauseBtn" class="control-btn play-btn" aria-label="Play">▶</button>
+          <button id="nextBtn" class="control-btn" aria-label="Next">▶▶</button>
+        </div>
+
+        <div class="mode-controls">
+          <button id="shuffleBtn" class="chip mode-btn" type="button" aria-pressed="false">Shuffle: Off</button>
+          <button id="repeatBtn" class="chip mode-btn" type="button">Repeat: Off</button>
+        </div>
+
+        <div class="volume-wrap">
+          <label for="volumeBar">Volume</label>
+          <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+        </div>
+      </section>
+    </section>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
